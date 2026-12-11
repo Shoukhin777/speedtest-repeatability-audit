@@ -1,0 +1,21 @@
+# Speedtest Repeatability Audit
+
+> Evaluate repeated speed measurements for consistency using median absolute deviation and explicit relative spread thresholds.
+
+Created and owned by Shoukhin. MIT. Python 3.10+.
+
+## Documentation
+- [README](README.md): Usage, synthetic example and limits.
+- [Metadata](project-metadata.json): Structured discovery.
+- [License](LICENSE): MIT terms.
+
+## Source and tests
+- [Implementation](tool.py)
+- [Unit tests](test_tool.py)
+
+## Automation
+- Input: Array of nonnegative integer speed readings in bits per second, a minimum sample count, and a maximum permitted median absolute deviation in basis points of the median.
+- Output: Exact rational median, median absolute deviation and relative dispersion, minimum/maximum, sample sufficiency, zero-median state and pass/fail repeatability result.
+- Example: python tool.py input.json
+- Test: python -m unittest -v
+- Limits: Offline descriptive repeatability gate, not a statistical confidence interval, outlier detector, accuracy guarantee or live benchmark. Median absolute deviation can be zero despite a minority of extreme observations. Zero median cannot produce a relative spread score.
